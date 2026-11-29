@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Diplomacy 360°</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+
+<header id="top"><span class="brand">WORLD DIPLOMACY <b>360°</b></span><span id="dest"></span></header>
+<main id="panel"></main>
+<section id="hero"></section>
+<div id="timeline"></div>
+<figure id="photo"><img alt=""><figcaption>Real-world photo</figcaption></figure>
+<div id="modelnote">Stylised 3D model · not to scale</div>
+<div id="modal"></div>
+<aside id="notes"></aside>
+
+<nav id="bar">
+  <button id="prev" title="Back (←)">◀</button>
+  <div id="dots"></div>
+  <button id="next" title="Next (→ or Space)">Next ▶</button>
+  <button id="viewbtn" title="Switch globe / 3D scene (G)">Globe / Scene</button>
+  <button id="notesbtn" title="Speaker notes (N)">Notes</button>
+  <button id="fs" title="Full screen (F)">⛶</button>
+  <span id="count"></span>
+</nav>
+<div id="mapstatus">Illustrated Earth</div>
+
+<div id="start">
+  <div>
+    <p class="kick" id="s-course"></p>
+    <h1>WORLD DIPLOMACY <span>360°</span></h1>
+    <p>International and Regional Organizations</p>
+    <p class="who" id="s-who"></p>
+    <button id="begin">Begin mission ▶</button>
+    <p class="keys">→ / Space next · ← back · F full screen · N notes · S speaker window · G globe/scene · B black screen · drag to rotate</p>
+  </div>
+</div>
+<div id="black"></div>
+<div id="error"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data/flags.js"></script>
+<script src="js/data/countries.js"></script>
+<script src="js/data/land.js"></script>
+<!-- Optional offline satellite map and borders (created by tools/download_offline_maps.py) -->
+<script src="js/data/offline_maps.js"></script>
+<script src="js/data/slides.js"></script>
+<script src="js/engine/math.js"></script>
+<script src="js/engine/gl.js"></script>
+<script src="js/engine/globe.js"></script>
+<script src="js/engine/mesh.js"></script>
+<script src="js/data/scenes.js"></script>
+<script src="js/engine/stage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
