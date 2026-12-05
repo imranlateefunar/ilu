@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Writeups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f9; --surface:#ffffff; --ink:#142030; --muted:#5a6b7d;
+  --line:#d5dde6; --accent:#0b6fa8; --accent-soft:#e3f1fa; --fur:#a85d00;
+  --code-bg:#0f1b29; --code-ink:#dbe7f3; --scrim:rgba(10,18,28,.62);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c141d; --surface:#142030; --ink:#e7eef5; --muted:#9db0c3;
+    --line:#26364a; --accent:#8fd3ff; --accent-soft:#17324a; --fur:#ffc78a;
+    --code-bg:#08111b; --code-ink:#dbe7f3; --scrim:rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c141d; --surface:#142030; --ink:#e7eef5; --muted:#9db0c3;
+  --line:#26364a; --accent:#8fd3ff; --accent-soft:#17324a; --fur:#ffc78a;
+  --code-bg:#08111b; --code-ink:#dbe7f3; --scrim:rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.65}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* landing */
+.landing{min-height:100vh;display:grid;place-content:center;padding:2rem;text-align:left;max-width:40rem;margin:auto}
+.landing h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;margin:0 0 1rem;font-weight:600;letter-spacing:-.02em}
+.landing p{color:var(--muted);margin:0 0 2rem;max-width:32rem}
+.btn{font:500 .95rem var(--mono);background:var(--accent);color:var(--bg);border:0;padding:.85rem 1.3rem;border-radius:6px;cursor:pointer}
+:root:not([data-theme="dark"]) .btn{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06121c}}
+.btn:hover{filter:brightness(1.08)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:root:not([data-theme="dark"]) .ghost{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ghost{color:var(--ink)}}
+
+/* popup */
+.overlay{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:1rem;z-index:50}
+.overlay.open{display:flex}
+.modal{background:var(--surface);width:min(52rem,100%);max-height:92vh;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .22s ease-out}
+@keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.modal{animation:none}html{scroll-behavior:auto}}
+.bar{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.85rem}
+.bar .title{flex:1;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);padding:.35rem .7rem;border-radius:6px;cursor:pointer}
+.bar button:hover{border-color:var(--accent);color:var(--accent)}
+.body{overflow-y:auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 2.5rem}
+
+/* list */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:1.1rem 1.3rem;cursor:pointer}
+.item:hover{border-color:var(--accent)}
+.item h3{margin:0 0 .35rem;font-size:1.35rem;line-height:1.25}
+.item p{margin:0 0 .7rem;color:var(--muted);font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;font:400 .78rem var(--mono)}
+.tags span{background:var(--accent-soft);color:var(--accent);padding:.15rem .55rem;border-radius:99px}
+.count{font:400 .85rem var(--mono);color:var(--muted);margin:0 0 1rem}
+
+/* article */
+article h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;margin:.2rem 0 .6rem;letter-spacing:-.015em}
+article .meta{font:400 .85rem var(--mono);color:var(--muted);margin-bottom:1.5rem}
+article h2{font-size:1.45rem;margin:2.2rem 0 .6rem;padding-top:.4rem;border-top:1px solid var(--line)}
+article p,article li{max-width:42rem}
+article blockquote{margin:1rem 0;padding:.4rem 1.2rem;border-left:4px solid var(--fur);color:var(--muted);font-style:italic}
+article blockquote p{margin:.3rem 0}
+code{font-family:var(--mono);font-size:.82em;background:var(--accent-soft);color:var(--accent);padding:.1em .38em;border-radius:4px}
+pre{background:var(--code-bg);color:var(--code-ink);padding:1rem 1.15rem;border-radius:8px;overflow-x:auto;line-height:1.5;margin:1rem 0}
+pre code{background:none;color:inherit;padding:0;font-size:.82rem}
+.note{background:var(--accent-soft);border-radius:8px;padding:.9rem 1.1rem;margin:1.2rem 0;font-size:.97rem}
+.flag{font-family:var(--mono);background:var(--code-bg);color:var(--code-ink);padding:.15rem .5rem;border-radius:4px}
+</style>
+</head>
+<body>
+
+<main class="landing">
+  <h1>My writeups</h1>
+  <p>Notes from CTF rooms and security challenges: what I tried, what worked, and how I got there.</p>
+  <div><button class="btn" id="openBtn" type="button">Browse writeups</button></div>
+</main>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bar">
+      <button type="button" id="backBtn" hidden>Back to list</button>
+      <span class="title" id="modalTitle">Writeups</span>
+      <button type="button" id="themeBtn" aria-label="Toggle light and dark theme">Theme</button>
+      <button type="button" id="closeBtn" aria-label="Close">Close</button>
+    </div>
+    <div class="body" id="body" tabindex="-1"></div>
+  </div>
+</div>
+
+<!-- ============ WRITEUP DATA ============
+ To add a writeup: copy one <template> below, change its id and data-* values,
+ write the content inside, then add one entry to the WRITEUPS array in the script. -->
+<template id="w-box-office">
+<article>
+  <h1>TryHackMe SideQuest 2: Box Office</h1>
+  <div class="meta">File Forensics, Medium difficulty, 60 points</div>
+
+  <h2>Overview</h2>
+  <p>The only file is a 46-second MP4 of the Bandit Yeti. His poem says to "look deep within, it's the game that we play", which hints that the video hides a game. The flag format is <code>ABC-DEFGH</code>, not <code>THM{...}</code>.</p>
+
+  <h2>Step 1: Rule out the obvious</h2>
+<pre><code>file challenge-*.mp4
+ffprobe -hide_banner -show_streams challenge-*.mp4</code></pre>
+  <p>It is an H.264 video (1920x1080, 25 fps) with AAC audio. I checked three places and found nothing:</p>
+  <ul>
+    <li><strong>Audio spectrogram:</strong> plain speech, and the stereo difference was only codec noise.</li>
+    <li><strong>Frames:</strong> the Yeti on a near-black background. Amplifying the dark pixels showed only dithering noise.</li>
+    <li><strong>Metadata:</strong> no tags of interest.</li>
+  </ul>
+
+  <h2>Step 2: Walk the MP4 atoms</h2>
+  <p>Parsing the top-level boxes showed something unusual at the end of the file:</p>
+<pre><code>ftyp  32
+moov  36417
+free  8
+mdat  9809438
+free  7487   &lt;-- 7 KB of non-padding data after mdat</code></pre>
+  <p>A <code>free</code> atom should be padding. Dumping it:</p>
+<pre><code>d = open('challenge.mp4','rb').read()
+free = d[9845895+8:]
+open('free.bin','wb').write(free)</code></pre>
+  <p>It starts with a poem:</p>
+  <blockquote>
+    <p>A video I leave for the fools who ascend,<br>but films become fangs when the first bytes you bend.<br>Strike the head from the reel, sixty-four runes overwrite,<br>and the elf beneath wakes to greet you tonight.</p>
+  </blockquote>
+  <p>"Elf" means ELF, and 64 bytes is the size of an ELF64 header. The poem is followed by 64 bytes in hex starting with <code>7f454c46</code>, then the rest of an ELF binary.</p>
+
+  <h2>Step 3: Turn the video into an executable</h2>
+  <p>The ELF's single <code>LOAD</code> segment has offset 0 and a file size of <code>0x9659c6</code>, exactly the size of the MP4. So the whole file is the ELF, and only its header was disguised as an MP4 header. Overwrite the first 64 bytes with the hex header:</p>
+<pre><code>hdr = bytes.fromhex(hex_from_free_atom)   # 64 bytes
+d[:64] = hdr
+open('patched','wb').write(d)</code></pre>
+<pre><code>chmod +x patched
+file patched   # ELF 64-bit LSB executable, x86-64, statically linked</code></pre>
+  <p>Disassembling the entry code (<code>objdump -D -b binary -m i386:x86-64</code>) showed that it only builds ANSI escape sequences and calls <code>write</code> and <code>exit</code>.</p>
+  <div class="note">Always disassemble an extracted executable before running it, and run it only in a sandbox.</div>
+
+  <h2>Step 4: The game</h2>
+  <p>Running it draws an animated header and a Sokoban-style puzzle:</p>
+<pre><code>To get the flag, push crates A B C D onto letter tiles.
+Their final positions must ascend from left to right.</code></pre>
+  <p>The on-screen view shows no walls, so I decoded the real level from the binary. The rendering routine XORs each map byte with <code>(11*x + 29*y + 55) &amp; 0xff</code>, and the map is 76 bytes wide:</p>
+<pre><code>base = 0x965176
+for y in range(28):
+    print(''.join(chr(d[base+y*76+x] ^ ((11*x+29*y+55)&0xff)) for x in range(76)))</code></pre>
+  <p>The interesting part of the level:</p>
+<pre><code>##BCD#FGHIJ#
+#  #      ##
+# b c#d##a #
+# #        #
+#   #@ #####</code></pre>
+  <p>The top row of letters holds the target tiles. Lowercase <code>a b c d</code> are the crates and <code>@</code> is the player.</p>
+
+  <h2>Step 5: Solve it</h2>
+  <p>I wrote a push-based BFS in C++ over (crate positions, player region), with the goal that all four crates sit on tiles with x positions a &lt; b &lt; c &lt; d. A pure-Python version ran out of memory, but the C++ one explores about 538k states in under a second. It found <strong>exactly one</strong> reachable goal arrangement, so the flag is unambiguous. The solution is 275 moves.</p>
+  <p>Reading the tile row with the crates standing on it (a crate's letter replaces the tile's letter) gives the 3 + 5 letters of the flag.</p>
+
+  <h2>Step 6: Verify</h2>
+  <p>I replayed the moves through the real binary under a pty and rendered the final screen with <code>pyte</code>. The solved board displays the code. The flag is <span class="flag">[REDACTED]</span>, in the format <code>ABC-DEFGH</code>.</p>
+
+  <h2>Takeaways</h2>
+  <ul>
+    <li>Check container structure (<code>free</code>, <code>skip</code> and <code>uuid</code> atoms, and trailing data), not only the media streams.</li>
+    <li>Polyglots like this work by overwriting a header, so look for hints about specific byte counts.</li>
+    <li>When a puzzle's visible UI looks incomplete, decode the real data. Here the on-screen view had no walls.</li>
+    <li>Treat extracted executables as untrusted: disassemble first, then run them only in a sandbox.</li>
+  </ul>
+</article>
+</template>
+
+<script>
+/* One entry per writeup. "template" is the id of the <template> that holds its content. */
+const WRITEUPS = [
+  {
+    id: "box-office",
+    template: "w-box-office",
+    title: "TryHackMe SideQuest 2: Box Office",
+    summary: "A video that is secretly an ELF binary. Recover the header, decode the level, and solve a Sokoban puzzle to get the code.",
+    tags: ["TryHackMe", "File forensics", "Reverse engineering"]
+  }
+];
+
+const $ = (s) => document.querySelector(s);
+const overlay = $("#overlay"), body = $("#body"), backBtn = $("#backBtn"), titleEl = $("#modalTitle");
+let lastFocus = null;
+
+function showList() {
+  titleEl.textContent = "Writeups";
+  backBtn.hidden = true;
+  const n = WRITEUPS.length;
+  body.innerHTML = '<p class="count">' + n + (n === 1 ? " writeup" : " writeups") + '</p><ul class="list"></ul>';
+  const ul = body.querySelector(".list");
+  WRITEUPS.forEach((w) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.className = "item"; b.type = "button";
+    b.innerHTML = "<h3></h3><p></p><div class='tags'></div>";
+    b.querySelector("h3").textContent = w.title;
+    b.querySelector("p").textContent = w.summary;
+    w.tags.forEach((t) => { const s = document.createElement("span"); s.textContent = t; b.querySelector(".tags").appendChild(s); });
+    b.addEventListener("click", () => showWriteup(w.id));
+    li.appendChild(b); ul.appendChild(li);
+  });
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  body.scrollTop = 0;
+}
+
+function showWriteup(id) {
+  const w = WRITEUPS.find((x) => x.id === id);
+  if (!w) return showList();
+  titleEl.textContent = w.title;
+  backBtn.hidden = false;
+  body.innerHTML = "";
+  body.appendChild(document.getElementById(w.template).content.cloneNode(true));
+  history.replaceState(null, "", "#" + id);
+  body.scrollTop = 0; body.focus();
+}
+
+function openModal(id) {
+  lastFocus = document.activeElement;
+  overlay.classList.add("open"); overlay.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  id ? showWriteup(id) : showList();
+  (id ? body : $("#closeBtn")).focus();
+}
+function closeModal() {
+  overlay.classList.remove("open"); overlay.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  if (lastFocus) lastFocus.focus();
+}
+
+$("#openBtn").addEventListener("click", () => openModal());
+$("#closeBtn").addEventListener("click", closeModal);
+backBtn.addEventListener("click", () => { showList(); $("#closeBtn").focus(); });
+overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("open")) closeModal(); });
+
+$("#themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+
+/* Direct link support: my-writeups.html#box-office opens that writeup straight away */
+const initial = location.hash.slice(1);
+if (initial && WRITEUPS.some((w) => w.id === initial)) openModal(initial);
+</script>
+</body>
+</html>
